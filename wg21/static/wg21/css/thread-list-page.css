@@ -133,10 +133,7 @@
     width: 100%;
 }
 
-/* Paginator: upstream markup, unstyled this pass. Just give it room. */
-.wg21-thread-list .paginator {
-    margin-block-start: var(--wg21-space-8);
-}
+/* Paginator styles live in shared wg21/css/components.css. */
 
 /* Beat _hyperkitty-threadslist.scss hooks retained on #thread-list. */
 #thread-list .thread-list-header { margin: 0; padding: 0; }

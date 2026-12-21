@@ -1040,10 +1040,159 @@ html { font-size: 16px; }                       /* undo _hyperkitty-base.scss */
     display: block;
 }
 
+/* ============================================================
+   Pagination (django-mailman3 {% paginator %} — shared across
+   Postorius /mailman3/lists/ and HyperKitty /archives/ + threads)
+   ============================================================ */
+.paginator {
+    margin-block-start: var(--wg21-space-8);
+    text-align: center;
+    font-family: var(--wg21-font-body);
+}
+.paginator .row {
+    margin-inline: 0;
+    justify-content: center;
+}
+.paginator .row + .row {
+    margin-block-start: var(--wg21-space-4);
+}
+.paginator nav {
+    width: 100%;
+    padding-inline: 0;
+}
+.paginator .pagination {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: var(--wg21-space-2);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    /* Override Bootstrap 5 pagination custom properties */
+    --bs-pagination-color: var(--wg21-navy);
+    --bs-pagination-bg: var(--wg21-surface-white);
+    --bs-pagination-border-color: var(--wg21-gold-border);
+    --bs-pagination-hover-color: var(--wg21-navy);
+    --bs-pagination-hover-bg: var(--wg21-surface);
+    --bs-pagination-hover-border-color: var(--wg21-gold-dark);
+    --bs-pagination-focus-color: var(--wg21-navy);
+    --bs-pagination-focus-bg: var(--wg21-surface);
+    --bs-pagination-focus-box-shadow: none;
+    --bs-pagination-active-color: var(--wg21-on-navy);
+    --bs-pagination-active-bg: var(--wg21-navy);
+    --bs-pagination-active-border-color: var(--wg21-gold-border);
+    --bs-pagination-disabled-color: var(--wg21-muted);
+    --bs-pagination-disabled-bg: var(--wg21-surface);
+    --bs-pagination-disabled-border-color: var(--wg21-border);
+}
+.paginator .pagination .page-item {
+    margin: 0;
+}
+/* Reset Bootstrap's joined pill borders so each button matches .wg21-btn */
+.paginator .pagination .page-item .page-link,
+.paginator .pagination .page-item:first-child .page-link,
+.paginator .pagination .page-item:last-child .page-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: var(--wg21-touch);
+    min-height: var(--wg21-touch);
+    margin-left: 0;
+    padding: var(--wg21-btn-pad-y) var(--wg21-space-4);
+    font-family: var(--wg21-font-body);
+    font-size: var(--wg21-btn-fs);
+    font-weight: 400;
+    line-height: 1.2;
+    text-decoration: none;
+    color: var(--wg21-navy);
+    background: var(--wg21-surface-white);
+    border: 3px solid var(--wg21-gold-border);
+    border-radius: var(--wg21-radius-lg);
+    box-shadow: none;
+    transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+.paginator .pagination .page-item:not(.active):not(.disabled) .page-link:hover {
+    color: var(--wg21-navy);
+    background: var(--wg21-surface);
+    border-color: var(--wg21-gold-dark);
+}
+.paginator .pagination .page-item .page-link:focus-visible {
+    outline: 3px solid var(--wg21-gold-accent);
+    outline-offset: 2px;
+    box-shadow: none;
+}
+/* Active current page (<li class="page-item active"><span class="page-link">)
+ * Styled like .wg21-btn--primary; avoids matching the upstream ellipsis link
+ * (<a class="jump-to-page active page-link">) whose <li> is not .active. */
+.paginator .pagination .page-item.active > .page-link {
+    color: var(--wg21-on-navy);
+    background: var(--wg21-navy);
+    border-color: var(--wg21-gold-border);
+    font-weight: 600;
+    z-index: auto;
+}
+.paginator .pagination .page-item.disabled > .page-link {
+    color: var(--wg21-muted);
+    background: var(--wg21-surface);
+    border-color: var(--wg21-border);
+    opacity: 0.65;
+    cursor: default;
+    pointer-events: none;
+}
+.paginator form {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: var(--wg21-space-2);
+    width: auto;
+    margin: 0 auto;
+    color: var(--wg21-muted);
+    font-size: var(--wg21-fs-sm);
+}
+/* Keep django-mailman3's JS-toggled jump-to-page form hidden until opened */
+.paginator form.jump-to-page {
+    display: none;
+}
+.paginator form label {
+    margin: 0;
+    color: var(--wg21-muted);
+    font-weight: 400;
+}
+.paginator form select {
+    min-height: var(--wg21-touch);
+    padding: var(--wg21-space-1) var(--wg21-space-3);
+    font-family: var(--wg21-font-body);
+    font-size: var(--wg21-fs-sm);
+    color: var(--wg21-ink);
+    background: var(--wg21-surface-white);
+    border: var(--wg21-frame-gold-width) solid var(--wg21-gold-border);
+    border-radius: var(--wg21-radius);
+    cursor: pointer;
+}
+.paginator form select:hover {
+    background: var(--wg21-surface);
+}
+.paginator form input[type="submit"].btn {
+    padding: var(--wg21-space-2) var(--wg21-space-4);
+    font-family: var(--wg21-font-body);
+    font-size: var(--wg21-fs-sm);
+    color: var(--wg21-on-navy);
+    background: var(--wg21-navy);
+    border: 3px solid var(--wg21-gold-border);
+    border-radius: var(--wg21-radius-lg);
+}
+.paginator form input[type="submit"].btn:hover {
+    background: var(--wg21-navy-grad-bottom);
+    color: var(--wg21-white);
+}
+
 @media (prefers-reduced-motion: reduce) {
     .wg21-utilitybar__link,
     .wg21-btn,
-    .wg21-month-select__btn {
+    .wg21-month-select__btn,
+    .paginator .pagination .page-item .page-link {
         transition: none;
     }
 }
@@ -1051,6 +1200,14 @@ html { font-size: 16px; }                       /* undo _hyperkitty-base.scss */
 @media (forced-colors: active) {
     .wg21-navbar { border-bottom: 2px solid CanvasText; }
     .wg21-month-select__btn { border: 1px solid CanvasText; }
+    .paginator .pagination .page-item .page-link,
+    .paginator form select {
+        border: 1px solid CanvasText;
+    }
+    .paginator .pagination .page-item.active > .page-link {
+        outline: 2px solid Highlight;
+        outline-offset: -2px;
+    }
     .wg21-utilitybar__link--active {
         outline: 2px solid CanvasText;
         outline-offset: -2px;
